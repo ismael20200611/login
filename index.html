@@ -97,7 +97,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isAdmin() {
-      return signedIn() && request.auth.uid == "YOUR_ADMIN_UID";
+      return signedIn() && request.auth.uid == "newzhyan@gmail.com";
     }
 
     match /users/{userId} {
@@ -169,7 +169,7 @@ const firebaseConfig = {
    Paste that UID below. Also replace YOUR_ADMIN_UID in Firestore
    Security Rules with the same UID before publishing the rules.
    ================================================================ */
-const ADMIN_UID = "PASTE_YOUR_ADMIN_UID_HERE";
+const ADMIN_UID = "newzhyan@gmail.com";
 
 const $ = id => document.getElementById(id);
 const app = initializeApp(firebaseConfig);
@@ -392,7 +392,7 @@ onAuthStateChanged(auth, async user => {
     const profile = await getDoc(doc(db, "users", user.uid));
     $("userConsentToggle").checked = profile.exists() && profile.data().activityConsent === true;
   } catch {}
-  const isAdmin = user.uid === ADMIN_UID && ADMIN_UID !== "PASTE_YOUR_ADMIN_UID_HERE";
+  const isAdmin = user.uid === ADMIN_UID && ADMIN_UID !== "newzhyan@gmail.com";
   $("adminPanel").classList.toggle("hidden", !isAdmin);
   $("notAdmin").classList.toggle("hidden", isAdmin);
   if (isAdmin) await loadAdmin();
