@@ -86,7 +86,7 @@ button,input{font:inherit}button{cursor:pointer}.shell{width:min(1120px,calc(100
         <li>Create a Firebase project at <a href="https://console.firebase.google.com/" target="_blank" rel="noopener" style="color:#a5b4fc">Firebase Console</a> and register a Web App.</li>
         <li>Enable Authentication → Sign-in method → Email/Password and Google.</li>
         <li>Create a Cloud Firestore database.</li>
-        <li>Paste your Firebase web config into <code>firebaseConfig</code> in this file.</li>
+        <li>Your Firebase web configuration is already inserted in the <code>firebaseConfig</code> section in this file.</li>
         <li>Deploy the page on HTTPS (for example, Firebase Hosting or Vercel). Add your domain under Authentication → Settings → Authorized domains.</li>
         <li>Create your own account, copy its UID from Authentication → Users, then paste it into <code>ADMIN_UID</code> below in this file.</li>
         <li>Publish the Firestore rules shown below, replacing <code>YOUR_ADMIN_UID</code> with that same UID. Never use open/test-mode rules.</li>
@@ -135,26 +135,40 @@ service cloud.firestore {
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
   getFirestore, doc, setDoc, getDoc, addDoc, collection, getDocs,
   query, orderBy, limit, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-/* 1) Replace these values with Firebase Console > Project settings > Your apps. */
+/* ================================================================
+   FIREBASE CONNECTION — FIRST CODE INSERTED HERE
+   This configuration connects this website to your Firebase project.
+   Source: Firebase Console > Project settings > Your apps.
+   Keep this Firebase web configuration in the frontend; never put
+   a Firebase service-account/private key in this file.
+   ================================================================ */
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyD5TqRj_YJhAbO5rt6P4TPWYj1qhdOYsIE",
+  authDomain: "login-rudaw.firebaseapp.com",
+  projectId: "login-rudaw",
+  storageBucket: "login-rudaw.firebasestorage.app",
+  messagingSenderId: "1027240790274",
+  appId: "1:1027240790274:web:aca701247ae48703701a1b",
+  measurementId: "G-GHZRJLQED7"
 };
-/* 2) Replace with the UID of your own administrator account. */
+
+/* ================================================================
+   ADMIN ACCOUNT
+   After creating/signing in to your own account:
+   Firebase Console > Authentication > Users > copy your User UID.
+   Paste that UID below. Also replace YOUR_ADMIN_UID in Firestore
+   Security Rules with the same UID before publishing the rules.
+   ================================================================ */
 const ADMIN_UID = "PASTE_YOUR_ADMIN_UID_HERE";
 
 const $ = id => document.getElementById(id);
@@ -393,7 +407,7 @@ $("copyRules").addEventListener("click", async () => {
 });
 
 if (Object.values(firebaseConfig).some(v => String(v).startsWith("YOUR_"))) {
-  message("Setup required: add your Firebase web configuration in this file.");
+  message("Firebase configuration is connected. Add your administrator UID and publish the Firestore rules.");
 }
 </script>
 </body>
